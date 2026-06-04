@@ -63,10 +63,9 @@
   </div>
 
   <!-- Listings Grid -->
-  <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4 cardmain">
+  <div class="cardmain">
     <% for(data of datas) {%>
-      <div class="col">
-        <a href="/listing/<%=data.id%>" class="cardlink">
+      <a href="/listing/<%=data.id%>" class="cardlink">
           <div class="card1 card">
             <div class="card-img-container">
               <% if(data.price > 2000) { %>
@@ -97,9 +96,8 @@
                 </p>
               </div>
             </div>
-          </div>
+          </div><!-- /.card1 -->
         </a>
-      </div>
     <% } %>
   </div>
 

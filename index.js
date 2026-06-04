@@ -1,6 +1,7 @@
 const express = require("express");
 const ejsMate = require("ejs-mate");
 const path = require("path");
+const asyncwrap = require("./untils/asyncwrap");
 const mongoose = require("mongoose");
 const methodOverride = require("method-override");
 const session = require("express-session");
@@ -91,6 +92,7 @@ app.use((req, res, next) => {
     res.locals.path=req.session.redirectUrl;
     next();
 });
+
 
 app.use("/listing", listing);
 app.use("/listing/:id/review", review);

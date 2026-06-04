@@ -321,25 +321,33 @@ a:hover {
   margin-right: 0 !important;
 }
 
-/* --- Card Design (Grid) --- */
+/* --- Card Design (CSS Grid — uniform sizes) --- */
 .cardmain {
-  margin-top: 1rem;
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, 280px);
+  gap: 1.75rem;
+  justify-content: center;
+  margin-top: 1.5rem;
+  padding: 0 !important;
+  width: 100%;
 }
 
+/* Each grid cell: a link that fills the cell */
 .cardlink {
+  display: block;
   color: inherit;
   text-decoration: none;
+  width: 280px;
 }
 
+/* Remove Bootstrap column wrapper influence */
 .col {
-  display: flex;
-  justify-content: center;
+  all: unset;
+  display: contents;
 }
 
 .card1.card {
-  width: 100% !important;
-  min-width: 0 !important;
-  max-width: 320px !important;
+  width: 280px !important;
   height: 380px !important;
   background: var(--bg-surface) !important;
   border: 1px solid var(--glass-border) !important;
