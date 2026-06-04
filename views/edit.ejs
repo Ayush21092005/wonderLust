@@ -1,0 +1,94 @@
+<% layout("./includes/bipolar.ejs") -%>
+<body>
+  <div class="container py-4">
+    <div class="row justify-content-center">
+      <div class="mainform col-12 col-md-9 col-lg-7">
+        
+        <!-- Header -->
+        <div class="text-center mb-4">
+          <h3 class="display-6" style="font-weight: 800; background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+            <i class="fa-solid fa-pen-to-square me-2" style="color: var(--accent); -webkit-text-fill-color: initial; text-shadow: 0 0 10px rgba(255,56,92,0.3);"></i>
+            Edit Property Details
+          </h3>
+          <p class="text-muted">Modify the details of your property listing below</p>
+        </div>
+
+        <form action="/listing/<%=data.id%>?_method=patch" method="post" class="needs-validation" enctype="multipart/form-data" novalidate>
+          
+          <!-- Title -->
+          <div class="mb-3">
+            <label for="title" class="form-label">Property Title</label>
+            <input type="text" value="<%=data.title%>" class="form-control" name="title" id="title" placeholder="Enter Title here" required>
+            <div class="invalid-feedback">
+              Please enter a valid title.
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div class="mb-3">
+            <label for="description" class="form-label">Detailed Description</label>
+            <textarea class="form-control" name="description" id="description" rows="4" placeholder="Describe the vibe, amenities, and surroundings..." required><%=data.description%></textarea>
+            <div class="invalid-feedback">
+              Please enter a brief description.
+            </div>
+          </div>
+
+          <!-- Current Image Preview -->
+          <div class="mb-3">
+            <label class="form-label d-block">Current Cover Photo</label>
+            <div style="position: relative; display: inline-block;">
+              <img src="<%=tempurl%>" alt="Current listing photo" class="img-thumbnail" style="width: 200px; height: 130px; object-fit: cover; border-radius: var(--br-md); border: 2px solid var(--glass-border); background: transparent;">
+              <span class="badge bg-dark border border-secondary" style="position: absolute; bottom: 8px; left: 8px; font-size: 0.75rem;">Current image</span>
+            </div>
+          </div>
+
+          <!-- Update Image File Input -->
+          <div class="mb-3">
+            <label for="url" class="form-label">Replace Cover Photo</label>
+            <input type="file" class="form-control" name="url" id="url">
+            <small class="text-muted d-block mt-1">Leave empty to keep the current cover photo</small>
+          </div>
+
+          <!-- Price & Location / Country Row -->
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="price" class="form-label">Price per Night (&#8377;)</label>
+              <input type="number" value="<%=data.price%>" class="form-control" name="price" id="price" placeholder="Enter Price here" min="1" required>
+              <div class="invalid-feedback">
+                Please enter a valid price.
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label for="location" class="form-label">Location (City)</label>
+              <input type="text" value="<%=data.location%>" class="form-control" name="location" id="location" placeholder="Enter Location here" required>
+              <div class="invalid-feedback">
+                Please enter the city location.
+              </div>
+            </div>
+          </div>
+
+          <!-- Country -->
+          <div class="mb-4">
+            <label for="country" class="form-label">Country</label>
+            <input type="text" value="<%=data.country%>" class="form-control" name="country" id="country" placeholder="Enter Country here" required>
+            <div class="invalid-feedback">
+              Please enter the country.
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="d-flex justify-content-center gap-3 pt-2">
+            <button type="submit" class="btn btn-primary-theme px-5 py-2 fs-6 d-inline-flex align-items-center gap-2">
+              <i class="fa-solid fa-circle-check"></i> Save Changes
+            </button>
+            <a href="/listing/<%=data.id%>" class="btn btn-secondary-theme px-4 py-2 fs-6">
+              Cancel
+            </a>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</body>

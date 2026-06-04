@@ -1,0 +1,67 @@
+<% layout("./includes/bipolar.ejs") -%>
+<body>
+  <div class="container d-flex align-items-center justify-content-center">
+    <div class="mainform auth-panel">
+      
+      <!-- Header -->
+      <div class="text-center mb-4">
+        <div class="mb-3 d-inline-flex align-items-center justify-content-center" style="width: 50px; height: 50px; background: rgba(255, 56, 92, 0.1); border-radius: 50%;">
+          <i class="fa-solid fa-user-plus fs-4" style="color: var(--accent); text-shadow: 0 0 10px rgba(255,56,92,0.3);"></i>
+        </div>
+        <h3 style="font-weight: 800; color: var(--text-primary);">Create Account</h3>
+        <p class="text-muted small">Join WonderLust to list properties and share reviews</p>
+      </div>
+
+      <form action="/signin" method="post" class="needs-validation" novalidate>
+        
+        <!-- Username -->
+        <div class="mb-3">
+          <label for="username" class="form-label">Username</label>
+          <div class="input-group">
+            <span class="input-group-text" style="background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border); color: var(--text-muted); border-top-left-radius: var(--br-md); border-bottom-left-radius: var(--br-md);"><i class="fa-solid fa-user"></i></span>
+            <input type="text" class="form-control" name="username" id="username" placeholder="Choose a username" style="border-top-left-radius: 0 !important; border-bottom-left-radius: 0 !important;" required>
+            <div class="invalid-feedback">
+              Please enter a username.
+            </div>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="mb-3">
+          <label for="email" class="form-label">Email Address</label>
+          <div class="input-group">
+            <span class="input-group-text" style="background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border); color: var(--text-muted); border-top-left-radius: var(--br-md); border-bottom-left-radius: var(--br-md);"><i class="fa-solid fa-envelope"></i></span>
+            <input type="email" class="form-control" name="email" id="email" placeholder="Enter your email" style="border-top-left-radius: 0 !important; border-bottom-left-radius: 0 !important;" required>
+            <div class="invalid-feedback">
+              Please enter a valid email address.
+            </div>
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div class="mb-4">
+          <label for="password" class="form-label">Password</label>
+          <div class="input-group">
+            <span class="input-group-text" style="background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border); color: var(--text-muted); border-top-left-radius: var(--br-md); border-bottom-left-radius: var(--br-md);"><i class="fa-solid fa-lock"></i></span>
+            <input type="password" class="form-control" name="password" id="password" placeholder="Choose a strong password" style="border-top-left-radius: 0 !important; border-bottom-left-radius: 0 !important;" required>
+            <div class="invalid-feedback">
+              Please choose a password.
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn btn-primary-theme w-100 py-2 fs-6 mb-3">
+          Sign Up
+        </button>
+
+        <!-- Redirect Link -->
+        <div class="text-center mt-3">
+          <span class="text-muted small">Already have an account?</span>
+          <a href="/login" class="small ms-1" style="color: var(--accent); font-weight: 700;">Log In</a>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</body>

@@ -1,0 +1,134 @@
+<% layout("./includes/bipolar.ejs") -%> 
+
+<body>
+  <!-- Categories Filter & Tax Switch -->
+  <div class="menu">
+    <div class="filters">
+      <div class="filter active">
+        <div><i class="fa-solid fa-fire"></i></div>
+        <p>Trending</p>
+      </div>
+      <div class="filter">
+        <div><i class="fa-solid fa-bed"></i></div>
+        <p>Rooms</p>
+      </div>
+      <div class="filter">
+        <div><i class="fa-solid fa-mountain-city"></i></div>
+        <p>Iconic Cities</p>
+      </div>
+      <div class="filter">
+        <div><i class="fa-solid fa-mountain"></i></div>
+        <p>Mountains</p>
+      </div>
+      <div class="filter">
+        <div><i class="fa-solid fa-fort-awesome"></i></div>
+        <p>Castles</p>
+      </div>
+      <div class="filter">
+        <div><i class="fa-solid fa-umbrella-beach"></i></div>
+        <p>Beachfront</p>
+      </div>
+      <div class="filter">
+        <div><i class="fa-solid fa-tents"></i></div>
+        <p>Camping</p>
+      </div>
+      <div class="filter">
+        <div><i class="fa-solid fa-snowflake"></i></div>
+        <p>Arctic</p>
+      </div>
+      <div class="filter">
+        <div><i class="fa-solid fa-cow"></i></div>
+        <p>Farms</p>
+      </div>
+      <div class="filter">
+        <div><i class="fa-solid fa-water"></i></div>
+        <p>Lakes</p>
+      </div>
+      <div class="filter">
+        <div><i class="fa-solid fa-person-swimming"></i></div>
+        <p>Pools</p>
+      </div>
+      <div class="filter">
+        <div><i class="fa-solid fa-tree"></i></div>
+        <p>Treehouses</p>
+      </div>
+    </div>
+
+    <div class="tax-button">
+      <div class="form-check form-switch form-check-reverse tex-btn">
+        <input class="form-check-input texbtn" type="checkbox" role="switch" id="switchCheckDefault">
+        <label class="form-check-label" for="switchCheckDefault"><b>Display total with taxes</b></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Listings Grid -->
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4 cardmain">
+    <% for(data of datas) {%>
+      <div class="col">
+        <a href="/listing/<%=data.id%>" class="cardlink">
+          <div class="card1 card">
+            <div class="card-img-container">
+              <% if(data.price > 2000) { %>
+                <div class="trending-badge"><i class="fa-solid fa-star me-1"></i> Guest Favorite</div>
+              <% } else { %>
+                <div class="trending-badge" style="background: rgba(0, 0, 0, 0.6);"><i class="fa-solid fa-fire me-1"></i> Trending</div>
+              <% } %>
+              <img src="<%=data.image.url%>" class="card-img-top" alt="<%=data.title%>">
+            </div>
+            
+            <div class="card-body">
+              <div class="card-title-box">
+                <h5 class="card-title"><%=data.title%></h5>
+              </div>
+              
+              <div class="d-flex flex-column gap-1">
+                <p class="price-box">
+                  &#8377;<%=data.price.toLocaleString("en-IN")%> 
+                  <span>/ night</span>
+                  <span class="tex" style="display: none; color: #ff5a5f; font-size: 0.8rem; font-weight: 600;">
+                    &nbsp; (+18% GST)
+                  </span>
+                </p>
+                
+                <p class="location-box">
+                  <i class="fa-solid fa-location-dot"></i>
+                  <%=data.location%>, <%=data.country%>
+                </p>
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
+    <% } %>
+  </div>
+
+  <!-- Toggle Taxes Script -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      let toggleButton = document.querySelector(".texbtn");
+      
+      if (toggleButton) {
+        toggleButton.addEventListener("click", () => {
+          let texElements = document.getElementsByClassName("tex");
+          for (let tex of texElements) {
+            if (tex.style.display === "inline") {
+              tex.style.display = "none";
+            } else {
+              tex.style.display = "inline";
+            }
+          }
+        });
+      }
+
+      // Add simple click handler to highlight active category filter
+      const filters = document.querySelectorAll('.filter');
+      filters.forEach(filter => {
+        filter.addEventListener('click', () => {
+          filters.forEach(f => f.classList.remove('active'));
+          filter.classList.add('active');
+        });
+      });
+    });
+  </script>
+</body>
