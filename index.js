@@ -108,7 +108,7 @@ app.use((err, req, res, next) => {
         message = "Some error occurred",
     } = err;
 
-    res.status(status).render("Error.ejs", { message });
+    res.status(status).render("error.ejs", { message });
 });
 
 app.listen(port, () => {
